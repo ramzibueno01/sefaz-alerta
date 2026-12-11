@@ -1,0 +1,27 @@
+name: Build PC App
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "pc/**"
+      - ".github/workflows/build-pc.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilar app de PC
+        shell: pwsh
+        run: ./pc/build.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alerta-sefaz-pc
+          path: dist/alerta-sefaz-pc.exe
+          if-no-files-found: error

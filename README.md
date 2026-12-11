@@ -1,6 +1,6 @@
 # Alerta SEFAZ
 
-Monitor da disponibilidade dos serviços da **NF-e** (Portal Nacional da SEFAZ) com alertas no **Telegram** — e, opcionalmente, push no celular via **ntfy** e um app Android próprio.
+Monitor da disponibilidade dos serviços da **NF-e** (Portal Nacional da SEFAZ) com alertas no **Telegram** — e, opcionalmente, push no celular via **ntfy**, um app Android próprio e um gadget para Windows.
 
 O monitor roda de graça no GitHub Actions a cada poucos minutos, compara a situação atual com a última leitura e avisa quando algum serviço **cai** ou **volta ao normal**.
 
@@ -27,7 +27,8 @@ GitHub Actions tem cron mínimo de **5 minutos** e pode atrasar alguns minutos e
 sefaz-alerta/
 ├── .github/workflows/
 │   ├── sefaz-monitor.yml    # roda o monitor e commita o estado
-│   └── build-apk.yml        # compila o app Android (opcional)
+│   ├── build-apk.yml        # compila o app Android (opcional)
+│   └── build-pc.yml         # compila o app de PC (Windows)
 ├── monitor/
 │   ├── monitor.mjs          # ponto de entrada
 │   ├── config.json          # serviços, tipos de alerta, cooldown
@@ -39,7 +40,8 @@ sefaz-alerta/
 │   │   └── http.mjs         # GET/POST com fallback de TLS
 │   ├── state/status.json    # estado persistido (commitado pelo Actions)
 │   └── test/                # testes com node:test
-└── android/                 # app Android opcional (Kotlin, sem dependências)
+├── android/                 # app Android opcional (Kotlin, sem dependências)
+└── pc/                      # app de PC opcional (C#/.NET Framework, sem instalação)
 ```
 
 ---
@@ -207,7 +209,7 @@ Quando o celular fica sem rede ou desligado, ao reconectar o app busca as últim
 1. Cadastre a variable `TELEGRAM_BOT_USERNAME` e o secret `NTFY_TOPIC`.
 2. Rode o workflow **Build APK** (Actions → Build APK → Run workflow).
 3. Baixe o artefato `alerta-sefaz-apk` e instale `alerta-sefaz.apk` (ou use o `dist/alerta-sefaz.apk` gerado localmente).
-4. No app: informe o mesmo tópico do `NTFY_TOPIC`, ative o monitoramento e, se quiser Telegram, informe o nome do bot e o telefone e toque em **Cadastrar no Telegram** (o Telegram abre; toque em **Iniciar** uma vez).
+4. No app: confirme o tópico (no `dist/` ele já vem preenchido; no APK do Actions, cole o mesmo do `NTFY_TOPIC`), ative o monitoramento e, se quiser Telegram, informe o nome do bot e o telefone e toque em **Cadastrar no Telegram** (o Telegram abre; toque em **Iniciar** uma vez).
 5. Autorize notificações e a isenção de bateria (o Android pode matar serviços em segundo plano).
 
 ### Manter o app vivo
@@ -221,7 +223,39 @@ O app usa um *foreground service* com notificação fixa (“Monitorando a SEFAZ
 
 Se o aparelho matar o serviço de qualquer forma, os alertas do Telegram continuam chegando.
 
-> **Por segurança, o tópico não vai embutido no APK.** O campo vem vazio e cada pessoa cola o tópico uma vez (o mesmo do secret `NTFY_TOPIC`). Build local com `gradle -PntfyTopic=...` embute o tópico — nesse caso não distribua o arquivo fora do time.
+> **Segurança do APK:** o build do Actions sai **sem** o tópico embutido (cada pessoa cola o tópico uma vez). O `dist/alerta-sefaz.apk` gerado localmente já pode vir com o tópico embutido para facilitar a instalação no time — nesse caso não distribua o arquivo fora do time.
+
+---
+
+## App para PC (gadget)
+
+Para quem fica no computador, existe um app de bandeja do Windows que faz o mesmo monitoramento sozinho — sem Node, sem instalação, sem GitHub Actions.
+
+- Executável único `dist/alerta-sefaz-pc.exe` (~64 KB, .NET Framework 4.8, já vem no Windows 10/11).
+- Ícone na bandeja que muda de cor (verde/amarelo/vermelho) e janela **gadget** flutuante com o resumo.
+- Notificação do Windows com som quando um serviço **cai** ou **normaliza**; clique na notificação abre o portal.
+- Verifica a cada 5 minutos (ajustável no menu de 3 a 30 min).
+- Primeira leitura apenas registra o estado, sem alerta falso.
+- Inicia junto com o Windows (pode desligar no menu) e guarda a posição do gadget.
+
+### Como usar
+
+1. Dê dois cliques em `dist/alerta-sefaz-pc.exe` (ou no atalho **Alerta SEFAZ PC** na Área de Trabalho).
+2. O gadget aparece no canto inferior direito e o ícone fica na bandeja, perto do relógio.
+3. Clique com o botão direito no ícone para: **Verificar agora**, **Abrir portal**, **Verificar a cada**, **UFs monitoradas**, **Alertar quedas/normalizações**, **Testar notificação**, **Iniciar com o Windows** e **Sair**.
+4. Arraste o gadget para onde quiser; duplo clique abre o portal da SEFAZ.
+
+Configuração e estado ficam em `%LOCALAPPDATA%\SefazAlertaPC\` (`config.txt`, `state.txt`, `app.log`). O app roda em paralelo ao monitor do GitHub — não há conflito; ele apenas consulta o mesmo portal.
+
+### Compilar o app de PC
+
+```powershell
+powershell -ExecutionPolicy Bypass -File pc\build.ps1
+```
+
+O workflow **Build PC App** também gera o artefato `alerta-sefaz-pc` no Actions.
+
+> Se as notificações não aparecerem, confira as notificações do Windows para o app e a **Assistência de foco**. O som toca mesmo quando o balão é suprimido. O app precisa estar aberto na bandeja; para isso, deixe **Iniciar com o Windows** marcado.
 
 ---
 
@@ -266,6 +300,8 @@ O estado anterior fica em `monitor/state/status.json`. A cada execução:
 | Workflow não roda sozinho | Habilite Actions no repositório, confira o branch padrão e se o cron está na raiz `.github/workflows`. |
 | Cota do Actions estourou | Aumente o intervalo do cron ou rode em um servidor próprio. |
 | App não recebe push | O tópico do app precisa ser idêntico ao `NTFY_TOPIC`; verifique a conexão e a isenção de bateria. |
+| Gadget do PC não notifica | Confira as notificações do Windows para o app e a Assistência de foco; o som deve tocar de qualquer forma. Mantenha o app aberto na bandeja. |
+| App de PC não abre | Ele usa o .NET Framework 4.8 (nativo no Windows 10/11). Em versões antigas, instale o runtime 4.8 ou use o monitor via Node. |
 
 ---
 
