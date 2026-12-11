@@ -81,7 +81,7 @@ export function diffStates(prev, next, cfg, nowMs = Date.now()) {
             at,
             durationMs: from !== 'ok' && since ? Date.parse(at) - Date.parse(since) : null,
           });
-          if (kind === 'queda' || kind === 'instabilidade') t.lastAlertAt = at;
+          if (kind === 'queda') t.lastAlertAt = at;
         }
       }
 
