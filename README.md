@@ -9,11 +9,12 @@ O monitor roda de graça no GitHub Actions a cada poucos minutos, compara a situ
 ## O que ele faz
 
 - Lê a página pública **“Consultar Disponibilidade”** do Portal Nacional da NF-e.
-- Detecta, por UF e por serviço: **queda**, **instabilidade**, **recuperação** e **estabilização**.
+- Detecta, por UF e por serviço, **queda (vermelho)** e **volta ao normal** — sem mensagem a cada verificação.
+- Avisa também quando a **Autorização** de uma UF cai, o que coloca a UF **em contingência** (SVC-AN/SVC-RS), e quando ela sai.
 - Envia **uma mensagem agrupada** por execução (não 27 mensagens soltas).
 - No Telegram, responde aos comandos `/status`, `/parar` e `/ajuda`.
 - Na primeira execução apenas registra o estado atual (evita disparar alertas falsos).
-- Opcionalmente publica um resumo horário no **ntfy**, que o app Android transforma em notificação.
+- Cerca de 1x/hora publica um resumo de status no **ntfy** apenas para atualizar a tela do app Android (não gera notificação).
 
 ### Aviso importante sobre o intervalo
 
@@ -142,9 +143,9 @@ Quando normaliza, chega a mensagem de recuperação com o tempo fora do ar.
 | ------------------- | ------------------------------- | ---------------------------------------------------------------- |
 | `ufs`               | `[]`                            | Lista de UFs monitoradas. Vazio = todas.                         |
 | `services`          | 7 serviços                      | Serviços acompanhados (autorização, status, evento etc.).        |
-| `kinds`             | `["queda","recuperado"]`        | Tipos que geram alerta. Também existem `instabilidade` e `estabilizado`. |
+| `kinds`             | `["queda","recuperado"]`        | Tipos que geram alerta. Instabilidade (amarelo) não notifica de propósito. |
 | `cooldownMinutes`   | `10`                            | Evita repetir alerta de queda para o mesmo serviço nesse intervalo. |
-| `snapshotEveryHour` | `true`                          | Publica um resumo no ntfy cerca de 1x/hora (55 min desde o último). Serve para o app mostrar o status atual. |
+| `snapshotEveryHour` | `true`                          | Publica um resumo no ntfy cerca de 1x/hora (55 min desde o último) só para a tela do app; o app não notifica esse resumo. |
 
 ### Variáveis de ambiente
 
@@ -233,7 +234,8 @@ Para quem fica no computador, existe um app de bandeja do Windows que faz o mesm
 
 - Executável único `dist/alerta-sefaz-pc.exe` (~64 KB, .NET Framework 4.8, já vem no Windows 10/11).
 - Ícone na bandeja que muda de cor (verde/amarelo/vermelho) e janela **gadget** flutuante com o resumo.
-- Notificação do Windows com som quando um serviço **cai** ou **normaliza**; clique na notificação abre o portal.
+- Notificação do Windows com som quando um serviço **cai** ou **volta**, incluindo o aviso de **contingência**; clique na notificação abre o portal.
+- Não avisa a cada verificação nem quando o serviço está apenas **instável** (amarelo).
 - Verifica a cada 5 minutos (ajustável no menu de 3 a 30 min).
 - Primeira leitura apenas registra o estado, sem alerta falso.
 - Inicia junto com o Windows (pode desligar no menu) e guarda a posição do gadget.
@@ -272,9 +274,10 @@ Cada célula do portal vira um estado:
 O estado anterior fica em `monitor/state/status.json`. A cada execução:
 
 1. O portal é lido e o carimbo “Última Verificação” vira `updatedAt`.
-2. Serviços que mudaram de estado geram eventos.
-3. Eventos viram uma mensagem agrupada e vão para os canais configurados.
-4. O novo estado é salvo (e commitado pelo Actions).
+2. Só geram aviso as mudanças que envolvem **vermelho**: entrou em `down` (**queda**) ou saiu de `down` (**volta**). Verde ↔ amarelo apenas atualiza o estado, sem notificar.
+3. Quando o serviço `autorizacao` fica `down`, a UF é tratada como **em contingência** (o portal não publica esse modo ao vivo; o sinal confiável é a Autorização indisponível). O aviso diz “em contingência” e, na volta, “saiu da contingência”.
+4. Eventos viram uma mensagem agrupada e vão para os canais configurados.
+5. O novo estado é salvo (e commitado pelo Actions).
 
 `cooldownMinutes` impede repetir “queda” para o mesmo serviço logo depois de outro alerta. O primeiro contato de cada UF/serviço só semeia o estado, sem notificar.
 

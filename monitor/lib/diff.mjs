@@ -1,9 +1,11 @@
-import { RANK } from './sefaz.mjs';
-
 /**
  * Compara o estado atual com o salvo e devolve:
  *  - events: transições que devem virar notificação
  *  - tracking: o novo mapa de rastreio (entrou em X quando, último alerta)
+ *
+ * Só existem dois avisos: "queda" (o serviço ficou vermelho) e "recuperado"
+ * (o serviço deixou de estar vermelho). Instabilidade (amarelo) não notifica,
+ * para não avisar a cada verificação quando o portal fica alternando.
  *
  * O primeiro contato com um UF/serviço apenas registra o estado, sem alertar
  * (evita 27 notificações no primeiro run).
@@ -44,14 +46,21 @@ export function diffStates(prev, next, cfg, nowMs = Date.now()) {
         continue;
       }
 
-      const subiu = RANK[to] > RANK[from];
       const since = t.since;
       let kind;
 
-      if (subiu) {
-        kind = to === 'down' ? 'queda' : 'instabilidade';
+      // Só interessa o vermelho: entrou em "down" (queda) ou saiu de "down"
+      // (recuperado). ok <-> warn é instabilidade; atualiza o estado, mas não
+      // gera notificação.
+      if (to === 'down') {
+        kind = 'queda';
+      } else if (from === 'down') {
+        kind = 'recuperado';
       } else {
-        kind = from === 'down' ? 'recuperado' : 'estabilizado';
+        t.state = to;
+        t.since = at;
+        tracking[key] = t;
+        continue;
       }
 
       if (kinds.has(kind)) {
@@ -89,7 +98,7 @@ export function diffStates(prev, next, cfg, nowMs = Date.now()) {
 export function buildNotification(events, { locale = 'pt-BR' } = {}) {
   const down = events.filter((e) => e.kind === 'queda');
   const up = events.filter((e) => e.kind === 'recuperado');
-  const warn = events.filter((e) => e.kind === 'instabilidade' || e.kind === 'estabilizado');
+  const isContingencia = (e) => e.service === 'autorizacao';
 
   const fmtDur = (ms) => {
     if (!ms || ms < 0) return null;
@@ -100,24 +109,45 @@ export function buildNotification(events, { locale = 'pt-BR' } = {}) {
   };
 
   const lines = [];
-  for (const e of down) lines.push(`🔴 ${e.uf} · ${label(e.service)}: FORA DO AR`);
-  for (const e of warn) lines.push(`🟡 ${e.uf} · ${label(e.service)}: instável`);
+  for (const e of down) {
+    lines.push(
+      `🔴 ${e.uf} · ${label(e.service)}: FORA DO AR${isContingencia(e) ? ' — em contingência' : ''}`,
+    );
+  }
   for (const e of up) {
     const d = fmtDur(e.durationMs);
-    lines.push(`🟢 ${e.uf} · ${label(e.service)}: normalizado${d ? ` (ficou ${d} fora)` : ''}`);
+    lines.push(
+      `🟢 ${e.uf} · ${label(e.service)}: normalizado` +
+        `${isContingencia(e) ? ' — saiu da contingência' : ''}${d ? ` (ficou ${d} fora)` : ''}`,
+    );
   }
 
+  const contDown = down.filter(isContingencia);
+  const contUp = up.filter(isContingencia);
+
   let title;
-  if (down.length) {
+  if (contDown.length) {
+    const ufs = [...new Set(contDown.map((e) => e.uf))];
+    title =
+      ufs.length === 1
+        ? `SEFAZ ${ufs[0]} em contingência`
+        : `SEFAZ: contingência em ${ufs.slice(0, 4).join(', ')}${ufs.length > 4 ? '…' : ''}`;
+  } else if (down.length) {
     const ufs = [...new Set(down.map((e) => e.uf))];
     title =
       down.length === 1
         ? `SEFAZ ${ufs[0]} fora do ar`
         : `SEFAZ: ${down.length} serviços fora do ar (${ufs.slice(0, 4).join(', ')}${ufs.length > 4 ? '…' : ''})`;
+  } else if (contUp.length) {
+    const ufs = [...new Set(contUp.map((e) => e.uf))];
+    title =
+      ufs.length === 1
+        ? `SEFAZ ${ufs[0]} saiu da contingência`
+        : `SEFAZ: contingência encerrada em ${ufs.slice(0, 4).join(', ')}${ufs.length > 4 ? '…' : ''}`;
   } else if (up.length) {
     title = up.length === 1 ? `SEFAZ ${up[0].uf} normalizada` : `SEFAZ: ${up.length} serviços normalizados`;
   } else {
-    title = 'SEFAZ: instabilidade detectada';
+    title = 'SEFAZ: status atualizado';
   }
 
   return {
@@ -151,8 +181,11 @@ export function buildSnapshot(next, cfg) {
     if (ufFilter.length && !ufFilter.includes(uf)) continue;
     for (const svc of services) {
       const st = prov[svc];
-      if (st === 'down') problems.push(`🔴 ${uf} · ${label(svc)}`);
-      else if (st === 'warn') problems.push(`🟡 ${uf} · ${label(svc)}`);
+      if (st === 'down') {
+        problems.push(`🔴 ${uf} · ${label(svc)}${svc === 'autorizacao' ? ' (contingência)' : ''}`);
+      } else if (st === 'warn') {
+        problems.push(`🟡 ${uf} · ${label(svc)}`);
+      }
     }
   }
 

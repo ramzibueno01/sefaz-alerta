@@ -112,7 +112,7 @@ test('detecta normalização e calcula a duração', () => {
   assert.equal(up.durationMs, 12 * 60 * 1000);
 
   const n = buildNotification([up]);
-  assert.match(n.title, /normalizada/i);
+  assert.match(n.title, /saiu da contingência/i);
   assert.match(n.message, /12 min/);
 });
 

@@ -92,13 +92,60 @@ test('filtra por UF quando configurado', () => {
   );
 });
 
+test('ok <-> warn não notifica, para não avisar a cada verificação', () => {
+  const t0 = Date.parse('2026-12-11T17:00:00-03:00');
+  const first = diffStates({}, status('ok'), cfg, t0);
+
+  const warn = diffStates(
+    { providers: status('ok').providers, tracking: first.tracking },
+    status('ok', 'warn'),
+    cfg,
+    t0 + 5 * 60_000,
+  );
+  assert.equal(warn.events.length, 0);
+
+  const back = diffStates(
+    { providers: status('ok', 'warn').providers, tracking: warn.tracking },
+    status('ok'),
+    cfg,
+    t0 + 10 * 60_000,
+  );
+  assert.equal(back.events.length, 0);
+});
+
+test('avisa quando a autorização entra e quando sai da contingência', () => {
+  const t0 = Date.parse('2026-12-11T17:00:00-03:00');
+  const first = diffStates({}, status('ok'), cfg, t0);
+
+  const down = diffStates(
+    { providers: status('ok').providers, tracking: first.tracking },
+    { ...status('down'), updatedAt: '2026-12-11T17:10:00-03:00' },
+    cfg,
+    t0 + 10 * 60_000,
+  );
+  const entrada = buildNotification(down.events);
+  assert.match(entrada.title, /em contingência/);
+  assert.match(entrada.message, /em contingência/);
+
+  const up = diffStates(
+    { providers: status('down').providers, tracking: down.tracking },
+    { ...status('ok'), updatedAt: '2026-12-11T17:30:00-03:00' },
+    cfg,
+    t0 + 30 * 60_000,
+  );
+  const saida = buildNotification(up.events);
+  assert.match(saida.title, /saiu da contingência/);
+  assert.match(saida.message, /saiu da contingência/);
+});
+
 test('monta notificação agrupada e snapshot legível', () => {
   const notification = buildNotification([
     { kind: 'queda', uf: 'BA', service: 'autorizacao', from: 'ok', to: 'down' },
     { kind: 'recuperado', uf: 'SP', service: 'statusServico', from: 'down', to: 'ok', durationMs: 90 * 60_000 },
   ]);
-  assert.match(notification.title, /fora do ar/);
+  assert.match(notification.title, /em contingência/);
   assert.match(notification.message, /BA · Autorização: FORA DO AR/);
+  assert.match(notification.message, /em contingência/);
   assert.match(notification.message, /SP · Status Serviço: normalizado \(ficou 1h30 fora\)/);
 
   const snap = buildSnapshot(

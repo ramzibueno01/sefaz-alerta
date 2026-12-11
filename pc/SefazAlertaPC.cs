@@ -994,27 +994,23 @@ namespace SefazAlertaPC
 
                     if (state.State == to) continue;
 
-                    bool worsened = Rank(to) > Rank(state.State);
-                    string kind = worsened
-                        ? (to == "down" ? "queda" : "instabilidade")
-                        : (state.State == "down" ? "recuperado" : "estabilizado");
+                    // Só avisa o que interessa: ficou vermelho (queda) ou deixou
+                    // de estar vermelho (voltou). Amarelo (instável) não notifica,
+                    // para não avisar a cada verificação quando o portal alterna.
+                    bool wentDown = to == "down";
+                    bool cameBack = state.State == "down";
 
-                    bool enabled =
-                        (kind == "queda" && cfg.NotifyDown) ||
-                        (kind == "instabilidade" && cfg.NotifyDown) ||
-                        (kind == "recuperado" && cfg.NotifyUp) ||
-                        (kind == "estabilizado" && cfg.NotifyUp);
-
-                    if (enabled && monitored)
+                    if ((wentDown || cameBack) && monitored)
                     {
-                        bool coolingDown = kind == "queda"
+                        bool enabled = wentDown ? cfg.NotifyDown : cfg.NotifyUp;
+                        bool coolingDown = wentDown
                             && state.LastAlertUtc.HasValue
                             && (now - state.LastAlertUtc.Value).TotalMinutes < 10;
 
-                        if (!coolingDown)
+                        if (enabled && !coolingDown)
                         {
                             Change change = new Change();
-                            change.Kind = kind;
+                            change.Kind = wentDown ? "queda" : "recuperado";
                             change.Uf = provider.Key;
                             change.Service = service;
                             change.From = state.State;
@@ -1022,8 +1018,7 @@ namespace SefazAlertaPC
                             change.SinceUtc = state.SinceUtc;
                             changes.Add(change);
 
-                            if (kind == "queda" || kind == "instabilidade")
-                                state.LastAlertUtc = now;
+                            if (wentDown) state.LastAlertUtc = now;
                         }
                     }
 
@@ -1056,6 +1051,7 @@ namespace SefazAlertaPC
             List<string> problemLines = new List<string>();
             List<string> downUfs = new List<string>();
             List<string> warnUfs = new List<string>();
+            List<string> contUfs = new List<string>();
             int downCount = 0;
             int warnCount = 0;
 
@@ -1064,19 +1060,27 @@ namespace SefazAlertaPC
                 Dictionary<string, string> provider = status.Providers[uf];
                 List<string> downs = new List<string>();
                 List<string> warns = new List<string>();
+                bool contingencia = false;
 
                 foreach (string service in Portal.ServiceKeys)
                 {
                     string value;
                     if (!provider.TryGetValue(service, out value)) continue;
-                    if (value == "down") { downs.Add(Portal.Label(service)); downCount++; }
+                    if (value == "down")
+                    {
+                        downs.Add(Portal.Label(service));
+                        downCount++;
+                        if (service == "autorizacao") contingencia = true;
+                    }
                     else if (value == "warn") { warns.Add(Portal.Label(service)); warnCount++; }
                 }
 
                 if (downs.Count > 0)
                 {
                     downUfs.Add(uf);
-                    problemLines.Add(uf + ": " + string.Join(", ", downs.ToArray()));
+                    if (contingencia) contUfs.Add(uf);
+                    problemLines.Add(uf + ": " + string.Join(", ", downs.ToArray()) +
+                        (contingencia ? " — contingência" : ""));
                 }
                 else if (warns.Count > 0)
                 {
@@ -1092,7 +1096,19 @@ namespace SefazAlertaPC
             {
                 string ufs = string.Join(", ", downUfs.Take(3).ToArray());
                 if (downUfs.Count > 3) ufs += " +" + (downUfs.Count - 3);
-                summary = "● " + ufs + " · " + downCount +
+
+                string prefix;
+                if (contUfs.Count == 0)
+                {
+                    prefix = "● " + ufs;
+                }
+                else
+                {
+                    prefix = "● Contingência: " + string.Join(", ", contUfs.Take(2).ToArray());
+                    if (contUfs.Count > 2) prefix += " +" + (contUfs.Count - 2);
+                }
+
+                summary = prefix + " · " + downCount +
                     (downCount == 1 ? " serviço fora do ar" : " serviços fora do ar");
                 color = Color.FromArgb(255, 71, 87);
             }
@@ -1133,32 +1149,42 @@ namespace SefazAlertaPC
         {
             List<Change> downs = changes.Where(c => c.Kind == "queda").ToList();
             List<Change> ups = changes.Where(c => c.Kind == "recuperado").ToList();
-            List<Change> warns = changes.Where(c => c.Kind == "instabilidade" || c.Kind == "estabilizado").ToList();
+            List<Change> contDown = downs.Where(c => c.Service == "autorizacao").ToList();
+            List<Change> contUp = ups.Where(c => c.Service == "autorizacao").ToList();
 
             List<string> lines = new List<string>();
             foreach (Change change in downs)
-                lines.Add(change.Uf + " · " + Portal.Label(change.Service) + ": FORA DO AR");
-            foreach (Change change in warns)
-                lines.Add(change.Uf + " · " + Portal.Label(change.Service) +
-                    (change.Kind == "instabilidade" ? ": instável" : ": estabilizado"));
+                lines.Add(change.Uf + " · " + Portal.Label(change.Service) + ": FORA DO AR" +
+                    (change.Service == "autorizacao" ? " — em contingência" : ""));
             foreach (Change change in ups)
             {
                 string duration = FormatDuration(change.SinceUtc, DateTime.UtcNow);
                 lines.Add(change.Uf + " · " + Portal.Label(change.Service) + ": normalizado" +
+                    (change.Service == "autorizacao" ? " — saiu da contingência" : "") +
                     (duration != null ? " (ficou " + duration + " fora)" : ""));
             }
 
-            if (downs.Count > 0)
+            if (contDown.Count > 0)
+            {
+                List<string> ufs = contDown.Select(c => c.Uf).Distinct().ToList();
+                title = ufs.Count == 1
+                    ? "SEFAZ " + ufs[0] + " em contingência"
+                    : "SEFAZ: contingência em " + JoinUfs(ufs);
+            }
+            else if (downs.Count > 0)
             {
                 List<string> ufs = downs.Select(c => c.Uf).Distinct().ToList();
                 if (downs.Count == 1)
                     title = "SEFAZ " + ufs[0] + " fora do ar";
                 else
-                {
-                    string ufsText = string.Join(", ", ufs.Take(4).ToArray());
-                    if (ufs.Count > 4) ufsText += "…";
-                    title = "SEFAZ: " + downs.Count + " serviços fora do ar (" + ufsText + ")";
-                }
+                    title = "SEFAZ: " + downs.Count + " serviços fora do ar (" + JoinUfs(ufs) + ")";
+            }
+            else if (contUp.Count > 0)
+            {
+                List<string> ufs = contUp.Select(c => c.Uf).Distinct().ToList();
+                title = ufs.Count == 1
+                    ? "SEFAZ " + ufs[0] + " saiu da contingência"
+                    : "SEFAZ: contingência encerrada em " + JoinUfs(ufs);
             }
             else if (ups.Count > 0)
             {
@@ -1168,11 +1194,18 @@ namespace SefazAlertaPC
             }
             else
             {
-                title = "SEFAZ: instabilidade detectada";
+                title = "SEFAZ: status atualizado";
             }
 
             message = string.Join(Environment.NewLine, lines.ToArray());
             anyDown = downs.Count > 0;
+        }
+
+        static string JoinUfs(List<string> ufs)
+        {
+            string text = string.Join(", ", ufs.Take(4).ToArray());
+            if (ufs.Count > 4) text += "…";
+            return text;
         }
 
         static string FormatDuration(DateTime sinceUtc, DateTime nowUtc)
