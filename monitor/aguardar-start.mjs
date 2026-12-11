@@ -7,8 +7,8 @@ if (!token) {
   process.exit(2);
 }
 
-const deadline = Date.now() + 15 * 60 * 1000;
-console.log('Aguardando /start por ate 15 minutos...');
+const deadline = Date.now() + 30 * 60 * 1000;
+console.log('Aguardando /start por ate 30 minutos...');
 
 while (Date.now() < deadline) {
   try {
