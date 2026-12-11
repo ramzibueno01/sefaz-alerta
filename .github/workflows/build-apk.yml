@@ -21,10 +21,13 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: android-actions/setup-android@v3
-
-      - name: Garantir SDK 35
-        run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0" > /dev/null
+      # O runner ubuntu-latest já traz o Android SDK (platform 35 + build-tools)
+      # com as licenças aceitas. O setup-android@v3 quebrava ao instalar "tools".
+      - name: Conferir SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME/platforms" | tail -5
+          ls "$ANDROID_HOME/build-tools" | tail -5
 
       - uses: gradle/actions/setup-gradle@v4
         with:
