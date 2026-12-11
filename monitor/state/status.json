@@ -1,9 +1,622 @@
 {
   "version": 1,
-  "providers": {},
-  "tracking": {},
+  "providers": {
+    "AM": {
+      "autorizacao": "ok",
+      "retornoAutorizacao": "ok",
+      "inutilizacao": "ok",
+      "consultaProtocolo": "ok",
+      "statusServico": "ok",
+      "tempoMedio": null,
+      "consultaCadastro": "ok",
+      "recebimentoEvento": "ok"
+    },
+    "BA": {
+      "autorizacao": "down",
+      "retornoAutorizacao": "down",
+      "inutilizacao": "down",
+      "consultaProtocolo": "down",
+      "statusServico": "down",
+      "tempoMedio": null,
+      "consultaCadastro": "down",
+      "recebimentoEvento": "down"
+    },
+    "GO": {
+      "autorizacao": "ok",
+      "retornoAutorizacao": "ok",
+      "inutilizacao": "ok",
+      "consultaProtocolo": "ok",
+      "statusServico": "ok",
+      "tempoMedio": null,
+      "consultaCadastro": "ok",
+      "recebimentoEvento": "ok"
+    },
+    "MG": {
+      "autorizacao": "ok",
+      "retornoAutorizacao": "ok",
+      "inutilizacao": "ok",
+      "consultaProtocolo": "ok",
+      "statusServico": "ok",
+      "tempoMedio": null,
+      "consultaCadastro": "ok",
+      "recebimentoEvento": "ok"
+    },
+    "MS": {
+      "autorizacao": "ok",
+      "retornoAutorizacao": "ok",
+      "inutilizacao": "ok",
+      "consultaProtocolo": "ok",
+      "statusServico": "ok",
+      "tempoMedio": null,
+      "consultaCadastro": "ok",
+      "recebimentoEvento": "ok"
+    },
+    "MT": {
+      "autorizacao": "ok",
+      "retornoAutorizacao": "ok",
+      "inutilizacao": "ok",
+      "consultaProtocolo": "ok",
+      "statusServico": "ok",
+      "tempoMedio": null,
+      "consultaCadastro": "ok",
+      "recebimentoEvento": "ok"
+    },
+    "PE": {
+      "autorizacao": "ok",
+      "retornoAutorizacao": "ok",
+      "inutilizacao": "ok",
+      "consultaProtocolo": "ok",
+      "statusServico": "ok",
+      "tempoMedio": null,
+      "consultaCadastro": "ok",
+      "recebimentoEvento": "ok"
+    },
+    "PR": {
+      "autorizacao": "ok",
+      "retornoAutorizacao": "ok",
+      "inutilizacao": "ok",
+      "consultaProtocolo": "ok",
+      "statusServico": "ok",
+      "tempoMedio": null,
+      "consultaCadastro": "ok",
+      "recebimentoEvento": "ok"
+    },
+    "RS": {
+      "autorizacao": "ok",
+      "retornoAutorizacao": "ok",
+      "inutilizacao": "ok",
+      "consultaProtocolo": "ok",
+      "statusServico": "ok",
+      "tempoMedio": null,
+      "consultaCadastro": "ok",
+      "recebimentoEvento": "ok"
+    },
+    "SP": {
+      "autorizacao": "ok",
+      "retornoAutorizacao": "ok",
+      "inutilizacao": "ok",
+      "consultaProtocolo": "ok",
+      "statusServico": "ok",
+      "tempoMedio": null,
+      "consultaCadastro": "ok",
+      "recebimentoEvento": "ok"
+    },
+    "SVAN": {
+      "autorizacao": "ok",
+      "retornoAutorizacao": "ok",
+      "inutilizacao": "ok",
+      "consultaProtocolo": "ok",
+      "statusServico": "ok",
+      "tempoMedio": null,
+      "consultaCadastro": "na",
+      "recebimentoEvento": "ok"
+    },
+    "SVRS": {
+      "autorizacao": "ok",
+      "retornoAutorizacao": "ok",
+      "inutilizacao": "ok",
+      "consultaProtocolo": "ok",
+      "statusServico": "ok",
+      "tempoMedio": null,
+      "consultaCadastro": "ok",
+      "recebimentoEvento": "ok"
+    },
+    "SVC-AN": {
+      "autorizacao": "ok",
+      "retornoAutorizacao": "ok",
+      "inutilizacao": "ok",
+      "consultaProtocolo": "ok",
+      "statusServico": "ok",
+      "tempoMedio": null,
+      "consultaCadastro": "na",
+      "recebimentoEvento": "ok"
+    },
+    "SVC-RS": {
+      "autorizacao": "ok",
+      "retornoAutorizacao": "ok",
+      "inutilizacao": "na",
+      "consultaProtocolo": "ok",
+      "statusServico": "ok",
+      "tempoMedio": null,
+      "consultaCadastro": "na",
+      "recebimentoEvento": "ok"
+    }
+  },
+  "tracking": {
+    "AM::autorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "AM::retornoAutorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "AM::inutilizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "AM::consultaProtocolo": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "AM::statusServico": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "AM::consultaCadastro": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "AM::recebimentoEvento": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "BA::autorizacao": {
+      "state": "down",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "BA::retornoAutorizacao": {
+      "state": "down",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "BA::inutilizacao": {
+      "state": "down",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "BA::consultaProtocolo": {
+      "state": "down",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "BA::statusServico": {
+      "state": "down",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "BA::consultaCadastro": {
+      "state": "down",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "BA::recebimentoEvento": {
+      "state": "down",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "GO::autorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "GO::retornoAutorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "GO::inutilizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "GO::consultaProtocolo": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "GO::statusServico": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "GO::consultaCadastro": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "GO::recebimentoEvento": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MG::autorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MG::retornoAutorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MG::inutilizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MG::consultaProtocolo": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MG::statusServico": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MG::consultaCadastro": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MG::recebimentoEvento": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MS::autorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MS::retornoAutorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MS::inutilizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MS::consultaProtocolo": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MS::statusServico": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MS::consultaCadastro": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MS::recebimentoEvento": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MT::autorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MT::retornoAutorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MT::inutilizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MT::consultaProtocolo": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MT::statusServico": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MT::consultaCadastro": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "MT::recebimentoEvento": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "PE::autorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "PE::retornoAutorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "PE::inutilizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "PE::consultaProtocolo": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "PE::statusServico": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "PE::consultaCadastro": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "PE::recebimentoEvento": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "PR::autorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "PR::retornoAutorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "PR::inutilizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "PR::consultaProtocolo": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "PR::statusServico": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "PR::consultaCadastro": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "PR::recebimentoEvento": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "RS::autorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "RS::retornoAutorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "RS::inutilizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "RS::consultaProtocolo": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "RS::statusServico": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "RS::consultaCadastro": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "RS::recebimentoEvento": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SP::autorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SP::retornoAutorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SP::inutilizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SP::consultaProtocolo": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SP::statusServico": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SP::consultaCadastro": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SP::recebimentoEvento": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVAN::autorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVAN::retornoAutorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVAN::inutilizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVAN::consultaProtocolo": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVAN::statusServico": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVAN::recebimentoEvento": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVRS::autorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVRS::retornoAutorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVRS::inutilizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVRS::consultaProtocolo": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVRS::statusServico": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVRS::consultaCadastro": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVRS::recebimentoEvento": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVC-AN::autorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVC-AN::retornoAutorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVC-AN::inutilizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVC-AN::consultaProtocolo": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVC-AN::statusServico": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVC-AN::recebimentoEvento": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVC-RS::autorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVC-RS::retornoAutorizacao": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVC-RS::consultaProtocolo": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVC-RS::statusServico": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    },
+    "SVC-RS::recebimentoEvento": {
+      "state": "ok",
+      "since": "2026-12-11T17:47:41-03:00",
+      "lastAlertAt": null
+    }
+  },
   "telegram": {
     "offset": 0,
     "subscribers": []
-  }
+  },
+  "snapshotAt": 1797022104853
 }

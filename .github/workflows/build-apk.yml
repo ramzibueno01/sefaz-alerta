@@ -33,11 +33,9 @@ jobs:
       - name: Compilar APK de debug
         env:
           TELEGRAM_BOT: ${{ vars.TELEGRAM_BOT_USERNAME }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
           gradle -p android assembleDebug --no-daemon \
-            -PtelegramBot="$TELEGRAM_BOT" \
-            -PntfyTopic="$NTFY_TOPIC"
+            -PtelegramBot="$TELEGRAM_BOT"
 
       - name: Nomear artefato
         run: |

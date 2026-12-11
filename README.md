@@ -221,7 +221,7 @@ O app usa um *foreground service* com notificação fixa (“Monitorando a SEFAZ
 
 Se o aparelho matar o serviço de qualquer forma, os alertas do Telegram continuam chegando.
 
-> **Privacidade do APK:** o build embute o `NTFY_TOPIC` para o campo já vir preenchido. Quem tiver o arquivo consegue ler o tópico (e, no `ntfy.sh` público, publicar mensagens falsas). Para uso interno é aceitável; se o APK circular fora do time, compile sem `-PntfyTopic=...` e digite o tópico em cada celular.
+> **Por segurança, o tópico não vai embutido no APK.** O campo vem vazio e cada pessoa cola o tópico uma vez (o mesmo do secret `NTFY_TOPIC`). Build local com `gradle -PntfyTopic=...` embute o tópico — nesse caso não distribua o arquivo fora do time.
 
 ---
 
