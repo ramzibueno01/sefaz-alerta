@@ -1,0 +1,16 @@
+{
+  "name": "sefaz-alerta-monitor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Monitor de disponibilidade da SEFAZ (NF-e) com alertas no ntfy e Telegram",
+  "engines": {
+    "node": ">=20.13"
+  },
+  "scripts": {
+    "check": "node --use-system-ca monitor.mjs",
+    "dry-run": "node --use-system-ca monitor.mjs --dry-run",
+    "snapshot": "node --use-system-ca monitor.mjs --force-snapshot --dry-run",
+    "test": "node --test"
+  }
+}

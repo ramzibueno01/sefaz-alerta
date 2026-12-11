@@ -1,0 +1,17 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+node_modules/
+dist/
+.env
+monitor/.env
+*.log
+.env
+.env.*
+!.env.example
+dist/

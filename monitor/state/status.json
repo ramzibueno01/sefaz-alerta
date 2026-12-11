@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "providers": {},
+  "tracking": {},
+  "telegram": {
+    "offset": 0,
+    "subscribers": []
+  }
+}

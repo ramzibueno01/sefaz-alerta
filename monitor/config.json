@@ -1,0 +1,15 @@
+{
+  "ufs": [],
+  "services": [
+    "autorizacao",
+    "retornoAutorizacao",
+    "inutilizacao",
+    "consultaProtocolo",
+    "statusServico",
+    "consultaCadastro",
+    "recebimentoEvento"
+  ],
+  "kinds": ["queda", "recuperado"],
+  "cooldownMinutes": 10,
+  "snapshotEveryHour": true
+}
