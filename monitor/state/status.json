@@ -12,14 +12,14 @@
       "recebimentoEvento": "ok"
     },
     "BA": {
-      "autorizacao": "down",
-      "retornoAutorizacao": "down",
-      "inutilizacao": "down",
-      "consultaProtocolo": "down",
-      "statusServico": "down",
+      "autorizacao": "ok",
+      "retornoAutorizacao": "ok",
+      "inutilizacao": "ok",
+      "consultaProtocolo": "ok",
+      "statusServico": "ok",
       "tempoMedio": null,
-      "consultaCadastro": "down",
-      "recebimentoEvento": "down"
+      "consultaCadastro": "ok",
+      "recebimentoEvento": "ok"
     },
     "GO": {
       "autorizacao": "ok",
@@ -179,38 +179,38 @@
       "lastAlertAt": null
     },
     "BA::autorizacao": {
-      "state": "down",
-      "since": "2026-12-11T17:47:41-03:00",
+      "state": "ok",
+      "since": "2026-12-12T08:08:48-03:00",
       "lastAlertAt": null
     },
     "BA::retornoAutorizacao": {
-      "state": "down",
-      "since": "2026-12-11T17:47:41-03:00",
+      "state": "ok",
+      "since": "2026-12-12T08:08:48-03:00",
       "lastAlertAt": null
     },
     "BA::inutilizacao": {
-      "state": "down",
-      "since": "2026-12-11T17:47:41-03:00",
+      "state": "ok",
+      "since": "2026-12-12T08:08:48-03:00",
       "lastAlertAt": null
     },
     "BA::consultaProtocolo": {
-      "state": "down",
-      "since": "2026-12-11T17:47:41-03:00",
+      "state": "ok",
+      "since": "2026-12-12T08:08:48-03:00",
       "lastAlertAt": null
     },
     "BA::statusServico": {
-      "state": "down",
-      "since": "2026-12-11T17:47:41-03:00",
+      "state": "ok",
+      "since": "2026-12-12T08:08:48-03:00",
       "lastAlertAt": null
     },
     "BA::consultaCadastro": {
-      "state": "down",
-      "since": "2026-12-11T17:47:41-03:00",
+      "state": "ok",
+      "since": "2026-12-12T08:08:48-03:00",
       "lastAlertAt": null
     },
     "BA::recebimentoEvento": {
-      "state": "down",
-      "since": "2026-12-11T17:47:41-03:00",
+      "state": "ok",
+      "since": "2026-12-12T08:08:48-03:00",
       "lastAlertAt": null
     },
     "GO::autorizacao": {
@@ -618,5 +618,5 @@
     "offset": 0,
     "subscribers": []
   },
-  "snapshotAt": 1797023841172
+  "snapshotAt": 1797073841705
 }
