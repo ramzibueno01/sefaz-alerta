@@ -12,14 +12,14 @@
       "recebimentoEvento": "ok"
     },
     "BA": {
-      "autorizacao": "down",
-      "retornoAutorizacao": "down",
-      "inutilizacao": "down",
-      "consultaProtocolo": "down",
-      "statusServico": "down",
+      "autorizacao": "ok",
+      "retornoAutorizacao": "ok",
+      "inutilizacao": "ok",
+      "consultaProtocolo": "ok",
+      "statusServico": "ok",
       "tempoMedio": null,
-      "consultaCadastro": "down",
-      "recebimentoEvento": "down"
+      "consultaCadastro": "ok",
+      "recebimentoEvento": "ok"
     },
     "GO": {
       "autorizacao": "ok",
@@ -179,38 +179,38 @@
       "lastAlertAt": null
     },
     "BA::autorizacao": {
-      "state": "down",
-      "since": "2026-12-12T23:50:17-03:00",
+      "state": "ok",
+      "since": "2026-12-14T23:52:33-03:00",
       "lastAlertAt": "2026-12-12T23:50:17-03:00"
     },
     "BA::retornoAutorizacao": {
-      "state": "down",
-      "since": "2026-12-12T23:50:17-03:00",
+      "state": "ok",
+      "since": "2026-12-14T23:52:33-03:00",
       "lastAlertAt": "2026-12-12T23:50:17-03:00"
     },
     "BA::inutilizacao": {
-      "state": "down",
-      "since": "2026-12-12T23:50:17-03:00",
+      "state": "ok",
+      "since": "2026-12-14T23:52:33-03:00",
       "lastAlertAt": "2026-12-12T23:50:17-03:00"
     },
     "BA::consultaProtocolo": {
-      "state": "down",
-      "since": "2026-12-12T23:50:17-03:00",
+      "state": "ok",
+      "since": "2026-12-14T23:52:33-03:00",
       "lastAlertAt": "2026-12-12T23:50:17-03:00"
     },
     "BA::statusServico": {
-      "state": "down",
-      "since": "2026-12-12T23:50:17-03:00",
+      "state": "ok",
+      "since": "2026-12-14T23:52:33-03:00",
       "lastAlertAt": "2026-12-12T23:50:17-03:00"
     },
     "BA::consultaCadastro": {
-      "state": "down",
-      "since": "2026-12-12T23:50:17-03:00",
+      "state": "ok",
+      "since": "2026-12-14T23:52:33-03:00",
       "lastAlertAt": "2026-12-12T23:50:17-03:00"
     },
     "BA::recebimentoEvento": {
-      "state": "down",
-      "since": "2026-12-12T23:50:17-03:00",
+      "state": "ok",
+      "since": "2026-12-14T23:52:33-03:00",
       "lastAlertAt": "2026-12-12T23:50:17-03:00"
     },
     "GO::autorizacao": {
@@ -618,5 +618,5 @@
     "offset": 0,
     "subscribers": []
   },
-  "snapshotAt": 1797230909860
+  "snapshotAt": 1797303185845
 }
