@@ -92,14 +92,14 @@
       "recebimentoEvento": "ok"
     },
     "SP": {
-      "autorizacao": "down",
-      "retornoAutorizacao": "down",
-      "inutilizacao": "down",
-      "consultaProtocolo": "down",
-      "statusServico": "down",
+      "autorizacao": "ok",
+      "retornoAutorizacao": "ok",
+      "inutilizacao": "ok",
+      "consultaProtocolo": "ok",
+      "statusServico": "ok",
       "tempoMedio": null,
-      "consultaCadastro": "down",
-      "recebimentoEvento": "down"
+      "consultaCadastro": "ok",
+      "recebimentoEvento": "ok"
     },
     "SVAN": {
       "autorizacao": "ok",
@@ -459,38 +459,38 @@
       "lastAlertAt": null
     },
     "SP::autorizacao": {
-      "state": "down",
-      "since": "2026-12-25T11:42:35-03:00",
+      "state": "ok",
+      "since": "2026-12-25T17:13:13-03:00",
       "lastAlertAt": "2026-12-25T11:42:35-03:00"
     },
     "SP::retornoAutorizacao": {
-      "state": "down",
-      "since": "2026-12-25T11:42:35-03:00",
+      "state": "ok",
+      "since": "2026-12-25T17:13:13-03:00",
       "lastAlertAt": "2026-12-25T11:42:35-03:00"
     },
     "SP::inutilizacao": {
-      "state": "down",
-      "since": "2026-12-25T11:42:35-03:00",
+      "state": "ok",
+      "since": "2026-12-25T17:13:13-03:00",
       "lastAlertAt": "2026-12-25T11:42:35-03:00"
     },
     "SP::consultaProtocolo": {
-      "state": "down",
-      "since": "2026-12-25T11:42:35-03:00",
+      "state": "ok",
+      "since": "2026-12-25T17:13:13-03:00",
       "lastAlertAt": "2026-12-25T11:42:35-03:00"
     },
     "SP::statusServico": {
-      "state": "down",
-      "since": "2026-12-25T11:42:35-03:00",
+      "state": "ok",
+      "since": "2026-12-25T17:13:13-03:00",
       "lastAlertAt": "2026-12-25T11:42:35-03:00"
     },
     "SP::consultaCadastro": {
-      "state": "down",
-      "since": "2026-12-25T11:42:35-03:00",
+      "state": "ok",
+      "since": "2026-12-25T17:13:13-03:00",
       "lastAlertAt": "2026-12-25T11:42:35-03:00"
     },
     "SP::recebimentoEvento": {
-      "state": "down",
-      "since": "2026-12-25T11:42:35-03:00",
+      "state": "ok",
+      "since": "2026-12-25T17:13:13-03:00",
       "lastAlertAt": "2026-12-25T11:42:35-03:00"
     },
     "SVAN::autorizacao": {
@@ -618,5 +618,5 @@
     "offset": 0,
     "subscribers": []
   },
-  "snapshotAt": 1798209821135
+  "snapshotAt": 1798229601667
 }
