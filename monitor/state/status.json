@@ -12,7 +12,7 @@
       "recebimentoEvento": "ok"
     },
     "BA": {
-      "autorizacao": "warn",
+      "autorizacao": "ok",
       "retornoAutorizacao": "ok",
       "inutilizacao": "ok",
       "consultaProtocolo": "ok",
@@ -179,8 +179,8 @@
       "lastAlertAt": null
     },
     "BA::autorizacao": {
-      "state": "warn",
-      "since": "2026-12-31T12:37:18-03:00",
+      "state": "ok",
+      "since": "2026-12-31T18:30:07-03:00",
       "lastAlertAt": "2026-12-12T23:50:17-03:00"
     },
     "BA::retornoAutorizacao": {
@@ -618,5 +618,5 @@
     "offset": 0,
     "subscribers": []
   },
-  "snapshotAt": 1798731489011
+  "snapshotAt": 1798752690964
 }
